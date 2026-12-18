@@ -1,4 +1,4 @@
-package de.kfzportal.kfz;
+package de.kfzportal;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
