@@ -1,0 +1,123 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-kfz-vertrag
+      author: kfzportal
+      changes:
+        - createTable:
+            tableName: kfz_vertrag
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: vertragsnummer
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: evb_nummer
+                  type: VARCHAR(7)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: vorname
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: nachname
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: email
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: geburtsdatum
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: kennzeichen          # ohne nullable: false, also optional
+                  type: VARCHAR(12)
+              - column:
+                  name: iban
+                  type: VARCHAR(22)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: fahrzeugklasse
+                  type: VARCHAR(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: fahrleistung_km
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: plz
+                  type: VARCHAR(5)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: fahrerkreis
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sf_klasse
+                  type: VARCHAR(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deckung
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: selbstbeteiligung_vk  # nur bei Vollkasko gefüllt
+                  type: INTEGER
+              - column:
+                  name: zahlweise
+                  type: VARCHAR(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: regionalklasse
+                  type: VARCHAR(2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: jahresbeitrag
+                  type: NUMERIC(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: rate
+                  type: NUMERIC(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: beginn
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: angelegt_am
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
