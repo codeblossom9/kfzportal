@@ -1,0 +1,15 @@
+<main>
+  <h1>kfzportal</h1>
+  <p>Online-Abschluss für eine Kfz-Versicherung. Hier entsteht der Tarifrechner.</p>
+
+  <h2>Beispiel-Anfrage</h2>
+  <ul>
+    <li>Fahrzeug: {{ beispiel.fahrzeugklasse }}</li>
+    <li>Fahrleistung: {{ beispiel.fahrleistungKm }} km im Jahr</li>
+    <li>PLZ: {{ beispiel.plz }}</li>
+    <li>SF-Klasse: {{ beispiel.sfKlasse }}</li>
+    <li>Deckung: {{ beispiel.deckung }}</li>
+  </ul>
+</main>
+
+<router-outlet />

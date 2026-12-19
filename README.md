@@ -31,11 +31,12 @@ Im Ordner `vertrag-service`: `./mvnw test` (33 Testfälle)
 - Liquibase statt `ddl-auto=update`. Hibernate prüft nur (`validate`).
 - Records als DTOs. IBAN und Geburtsdatum stehen nie in einer Antwort.
 
-## Nächste Schritte
+## Frontend starten
 
-- Kubernetes (kind), Testcontainers und GitHub Actions
-- Angular-Frontend mit Tarifrechner und Abschlussstrecke
-- Kafka-Event `VertragAbgeschlossen`, ein police-service erstellt die Police als PDF
-- Deployment auf AWS
+    cd frontend
+    npm install
+    ng serve
+
+Danach läuft die App unter http://localhost:4200.
 
 Alle Klassen, Faktoren und Beiträge sind erfunden.
