@@ -1,6 +1,32 @@
 <h2>Schritt 1 von 3: Fahrzeug</h2>
-<p>Hier wählst du Fahrzeugklasse, Kilometer im Jahr und Postleitzahl.</p>
 
-<div class="aktionen">
-  <a class="button" routerLink="/tarif/fahrer">Weiter</a>
-</div>
+<form [formGroup]="gruppe" (ngSubmit)="weiter()">
+  <label>
+    Fahrzeugklasse
+    <select formControlName="fahrzeugklasse">
+      @for (eintrag of fahrzeugklassen; track eintrag.wert) {
+      <option [value]="eintrag.wert">{{ eintrag.text }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Kilometer im Jahr
+    <input type="number" formControlName="fahrleistungKm" min="1" max="100000" step="1000" />
+  </label>
+  @if (gruppe.controls.fahrleistungKm.invalid && gruppe.controls.fahrleistungKm.touched) {
+  <p class="fehler">Bitte eine Fahrleistung zwischen 1 und 100.000 km angeben.</p>
+  }
+
+  <label>
+    Postleitzahl
+    <input formControlName="plz" inputmode="numeric" maxlength="5" placeholder="z. B. 50667" />
+  </label>
+  @if (gruppe.controls.plz.invalid && gruppe.controls.plz.touched) {
+  <p class="fehler">Bitte eine Postleitzahl mit 5 Ziffern eingeben.</p>
+  }
+
+  <div class="aktionen">
+    <button type="submit">Weiter</button>
+  </div>
+</form>

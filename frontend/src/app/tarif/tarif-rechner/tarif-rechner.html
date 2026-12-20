@@ -1,0 +1,13 @@
+<ol class="schritte">
+  <li><a routerLink="fahrzeug" routerLinkActive="aktiv">1 Fahrzeug</a></li>
+  <li><a routerLink="fahrer" routerLinkActive="aktiv">2 Fahrer</a></li>
+  <li><a routerLink="schutz" routerLinkActive="aktiv">3 Schutz</a></li>
+  <li><a routerLink="zusammenfassung" routerLinkActive="aktiv">Zusammenfassung</a></li>
+</ol>
+
+<div class="rechner">
+  <section class="schritt">
+    <router-outlet />
+  </section>
+  <app-preis-box />
+</div>

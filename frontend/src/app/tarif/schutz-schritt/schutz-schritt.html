@@ -1,6 +1,40 @@
 <h2>Schritt 3 von 3: Schutz</h2>
-<p>Hier wählst du Deckung, Selbstbeteiligung und Zahlweise. Danach siehst du deinen Preis.</p>
 
-<div class="aktionen">
-  <a routerLink="/tarif/fahrer">Zurück</a>
-</div>
+<form [formGroup]="gruppe" (ngSubmit)="weiter()">
+  <fieldset>
+    <legend>Welcher Schutz?</legend>
+    @for (eintrag of deckungen; track eintrag.wert) {
+    <label class="option">
+      <input type="radio" formControlName="deckung" [value]="eintrag.wert" />
+      {{ eintrag.text }}
+    </label>
+    }
+  </fieldset>
+
+  @if (gruppe.controls.deckung.value === 'VOLLKASKO') {
+  <fieldset>
+    <legend>Selbstbeteiligung in der Vollkasko</legend>
+    @for (eintrag of selbstbeteiligungen; track eintrag.wert) {
+    <label class="option">
+      <input type="radio" formControlName="selbstbeteiligungVk" [value]="eintrag.wert" />
+      {{ eintrag.text }}
+    </label>
+    }
+  </fieldset>
+  }
+
+  <fieldset>
+    <legend>Zahlweise</legend>
+    @for (eintrag of zahlweisen; track eintrag.wert) {
+    <label class="option">
+      <input type="radio" formControlName="zahlweise" [value]="eintrag.wert" />
+      {{ eintrag.text }}
+    </label>
+    }
+  </fieldset>
+
+  <div class="aktionen">
+    <a routerLink="/tarif/fahrer">Zurück</a>
+    <button type="submit">Zur Zusammenfassung</button>
+  </div>
+</form>

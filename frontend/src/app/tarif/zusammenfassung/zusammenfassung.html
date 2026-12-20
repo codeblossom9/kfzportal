@@ -1,0 +1,60 @@
+<h2>Zusammenfassung</h2>
+
+@let preis = formular.preis();
+@if (preis.art === 'ok') {
+@let a = preis.anfrage;
+@let e = preis.ergebnis;
+
+<h3>Ihre Angaben</h3>
+<dl class="liste">
+  <dt>Fahrzeug</dt>
+  <dd>{{ textFuer(fahrzeugklassen, a.fahrzeugklasse) }}</dd>
+  <dt>Kilometer im Jahr</dt>
+  <dd>{{ a.fahrleistungKm | number }} km</dd>
+  <dt>Postleitzahl</dt>
+  <dd>{{ a.plz }}</dd>
+  <dt>Fahrer</dt>
+  <dd>{{ textFuer(fahrerkreise, a.fahrerkreis) }}</dd>
+  <dt>SF-Klasse</dt>
+  <dd>{{ textFuer(sfKlassen, a.sfKlasse) }}</dd>
+  <dt>Schutz</dt>
+  <dd>
+    {{ textFuer(deckungen, a.deckung) }}@if (a.selbstbeteiligungVk) {, {{ a.selbstbeteiligungVk }} € Selbstbeteiligung}
+  </dd>
+  <dt>Zahlweise</dt>
+  <dd>{{ textFuer(zahlweisen, a.zahlweise) }}</dd>
+</dl>
+
+<h3>So setzt sich Ihr Beitrag zusammen</h3>
+<dl class="liste">
+  <dt>Regionalklasse, Typklasse</dt>
+  <dd>{{ e.regionalklasse }}, {{ e.typklasse }}</dd>
+  <dt>Beitragssatz</dt>
+  <dd>{{ e.beitragssatzProzent }} %</dd>
+  <dt>Haftpflicht</dt>
+  <dd>{{ e.haftpflicht | currency: 'EUR' }}</dd>
+  <dt>Kasko</dt>
+  <dd>{{ e.kasko | currency: 'EUR' }}</dd>
+  @if (e.zuschlagZahlweise > 0) {
+  <dt>Aufschlag für monatliche Zahlung</dt>
+  <dd>{{ e.zuschlagZahlweise | currency: 'EUR' }}</dd>
+  }
+  <dt>Jahresbeitrag</dt>
+  <dd><strong>{{ e.jahresbeitrag | currency: 'EUR' }}</strong></dd>
+  @if (a.zahlweise === 'MONATLICH') {
+  <dt>Monatliche Rate</dt>
+  <dd><strong>{{ e.rate | currency: 'EUR' }}</strong></dd>
+  }
+</dl>
+
+<div class="aktionen">
+  <a routerLink="/tarif/schutz">Zurück</a>
+</div>
+} @else if (preis.art === 'fehler') {
+<p class="fehler">{{ preis.meldung }}</p>
+} @else {
+<p>Es fehlen noch Angaben.</p>
+<div class="aktionen">
+  <a class="button" routerLink="/tarif/fahrzeug">Zu Schritt 1</a>
+</div>
+}
