@@ -1,1 +1,64 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1d2733;
+  background: #f6f8fa;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 16px 32px;
+  background: #1d3352;
+}
+
+header a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a.aktiv {
+  border-bottom: 2px solid #fff;
+}
+
+main {
+  max-width: 720px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+.preis {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.fehler {
+  color: #b00020;
+}
+
+a.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: #3f80c2;
+  color: #fff;
+  text-decoration: none;
+}
+
+.aktionen {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}

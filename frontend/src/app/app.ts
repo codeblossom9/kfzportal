@@ -1,23 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
-import type { TarifAnfrage } from './api/tarif';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
   styleUrl: './app.css',
+  templateUrl: './app.html',
 })
-export class App {
-  protected readonly beispiel: TarifAnfrage = {
-    fahrzeugklasse: 'KOMPAKT',
-    fahrleistungKm: 12000,
-    plz: '48143',
-    fahrerkreis: 'NUR_ICH',
-    sfKlasse: 'SF_5',
-    deckung: 'VOLLKASKO',
-    selbstbeteiligungVk: 300,
-    zahlweise: 'JAEHRLICH',
-  };
-}
+export class App {}

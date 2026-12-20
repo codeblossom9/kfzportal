@@ -1,0 +1,16 @@
+<h1>Kfz-Versicherung online abschließen</h1>
+<p>Beispiel: Kompaktwagen, 12.000 km im Jahr, PLZ {{ beispiel.plz }}, SF-Klasse 5, Vollkasko.</p>
+
+@if (ergebnis(); as e) {
+<p class="preis">{{ e.jahresbeitrag | currency: 'EUR' }} im Jahr</p>
+<p>
+  Regionalklasse {{ e.regionalklasse }}, Typklasse {{ e.typklasse }},
+  Beitragssatz {{ e.beitragssatzProzent }} %
+</p>
+} @else if (fehler()) {
+<p class="fehler">{{ fehler() }}</p>
+} @else {
+<p>Preis wird berechnet …</p>
+}
+
+<a class="button" routerLink="/tarif/fahrzeug">Eigenen Tarif berechnen</a>
