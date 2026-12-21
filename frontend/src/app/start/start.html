@@ -14,3 +14,9 @@
 }
 
 <a class="button" routerLink="/tarif/fahrzeug">Eigenen Tarif berechnen</a>
+
+<h2>Vertrag aufrufen</h2>
+<form class="zeile" [formGroup]="suche" (ngSubmit)="vertragAufrufen()">
+  <input formControlName="vertragsnummer" placeholder="Vertragsnummer, z. B. KF-3F2A9C1E" />
+  <button type="submit">Anzeigen</button>
+</form>

@@ -1,0 +1,88 @@
+<h2>Abschluss</h2>
+
+@if (fehler(); as meldung) {
+<p class="fehler">{{ meldung }}</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="abschliessen()">
+  <fieldset>
+    <legend>Versicherungsnehmer</legend>
+
+    <label>
+      Vorname
+      <input formControlName="vorname" autocomplete="given-name" />
+    </label>
+    @if (fehlerText('vorname'); as text) {
+    <p class="fehler">{{ text }}</p>
+    }
+
+    <label>
+      Nachname
+      <input formControlName="nachname" autocomplete="family-name" />
+    </label>
+    @if (fehlerText('nachname'); as text) {
+    <p class="fehler">{{ text }}</p>
+    }
+
+    <label>
+      E-Mail
+      <input type="email" formControlName="email" autocomplete="email" />
+    </label>
+    @if (fehlerText('email'); as text) {
+    <p class="fehler">{{ text }}</p>
+    }
+
+    <label>
+      Geburtsdatum
+      <input type="date" formControlName="geburtsdatum" />
+    </label>
+    @if (fehlerText('geburtsdatum'); as text) {
+    <p class="fehler">{{ text }}</p>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Fahrzeug und Beginn</legend>
+
+    <label>
+      Versicherungsbeginn
+      <input type="date" formControlName="beginn" />
+    </label>
+    @if (fehlerText('beginn'); as text) {
+    <p class="fehler">{{ text }}</p>
+    }
+
+    <label>
+      Kennzeichen (leer lassen bei Neuzulassung)
+      <input formControlName="kennzeichen" placeholder="z. B. K-AB 123" />
+    </label>
+    @if (fehlerText('kennzeichen'); as text) {
+    <p class="fehler">{{ text }}</p>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Zahlung per Lastschrift</legend>
+
+    <label>
+      IBAN
+      <input formControlName="iban" autocomplete="off" placeholder="DE89 3704 0044 0532 0130 00" />
+    </label>
+    @if (fehlerText('iban'); as text) {
+    <p class="fehler">{{ text }}</p>
+    }
+  </fieldset>
+
+  <label class="option">
+    <input type="checkbox" formControlName="bedingungenAkzeptiert" />
+    Ich akzeptiere die Versicherungsbedingungen.
+  </label>
+  @if (fehlerText('bedingungenAkzeptiert'); as text) {
+  <p class="fehler">{{ text }}</p>
+  }
+
+  <div class="aktionen">
+    <a routerLink="/tarif/zusammenfassung">Zurück</a>
+    <button type="submit" [disabled]="sendet()">Jetzt verbindlich abschließen</button>
+  </div>
+</form>
