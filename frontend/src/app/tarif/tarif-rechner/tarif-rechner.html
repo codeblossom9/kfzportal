@@ -1,9 +1,32 @@
-<ol class="schritte">
-  <li><a routerLink="fahrzeug" routerLinkActive="aktiv">1 Fahrzeug</a></li>
-  <li><a routerLink="fahrer" routerLinkActive="aktiv">2 Fahrer</a></li>
-  <li><a routerLink="schutz" routerLinkActive="aktiv">3 Schutz</a></li>
-  <li><a routerLink="zusammenfassung" routerLinkActive="aktiv">Zusammenfassung</a></li>
-</ol>
+<nav aria-label="Schritte">
+  <ol class="schritte">
+    <li>
+      <a routerLink="fahrzeug" routerLinkActive="aktiv" ariaCurrentWhenActive="step">
+        <span class="nr">1</span><span class="name">Fahrzeug</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="fahrer" routerLinkActive="aktiv" ariaCurrentWhenActive="step">
+        <span class="nr">2</span><span class="name">Fahrer</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="schutz" routerLinkActive="aktiv" ariaCurrentWhenActive="step">
+        <span class="nr">3</span><span class="name">Schutz</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="zusammenfassung" routerLinkActive="aktiv" ariaCurrentWhenActive="step">
+        <span class="nr">4</span><span class="name">Zusammenfassung</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="abschluss" routerLinkActive="aktiv" ariaCurrentWhenActive="step">
+        <span class="nr">5</span><span class="name">Abschluss</span>
+      </a>
+    </li>
+  </ol>
+</nav>
 
 <div class="rechner">
   <section class="schritt">

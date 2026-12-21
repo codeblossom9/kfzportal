@@ -1,22 +1,55 @@
-<h1>Kfz-Versicherung online abschließen</h1>
-<p>Beispiel: Kompaktwagen, 12.000 km im Jahr, PLZ {{ beispiel.plz }}, SF-Klasse 5, Vollkasko.</p>
+<section class="hero">
+  <div>
+    <h1>Kfz-Versicherung online abschließen</h1>
+    <p class="lead">
+      Preis in drei Schritten berechnen, Vertrag direkt abschließen und die eVB-Nummer für die
+      Zulassungsstelle sofort erhalten.
+    </p>
+    <a class="button" routerLink="/tarif/fahrzeug">Eigenen Tarif berechnen</a>
+  </div>
 
-@if (ergebnis(); as e) {
-<p class="preis">{{ e.jahresbeitrag | currency: 'EUR' }} im Jahr</p>
-<p>
-  Regionalklasse {{ e.regionalklasse }}, Typklasse {{ e.typklasse }},
-  Beitragssatz {{ e.beitragssatzProzent }} %
-</p>
-} @else if (fehler()) {
-<p class="fehler">{{ fehler() }}</p>
-} @else {
-<p>Preis wird berechnet …</p>
-}
+  <aside class="beispiel">
+    <h2>Beispielrechnung</h2>
+    <p>Kompaktwagen, 12.000 km im Jahr, PLZ {{ beispiel.plz }}, SF-Klasse 5, Vollkasko</p>
 
-<a class="button" routerLink="/tarif/fahrzeug">Eigenen Tarif berechnen</a>
+    @if (ergebnis(); as e) {
+    <p class="preis">{{ e.jahresbeitrag | currency: 'EUR' }}</p>
+    <p>im Jahr</p>
+    <p class="klein">
+      Regionalklasse {{ e.regionalklasse }}, Typklasse {{ e.typklasse }},
+      Beitragssatz {{ e.beitragssatzProzent }} %
+    </p>
+    } @else if (fehler()) {
+    <p class="fehler">{{ fehler() }}</p>
+    } @else {
+    <p>Preis wird berechnet …</p>
+    }
+  </aside>
+</section>
 
-<h2>Vertrag aufrufen</h2>
-<form class="zeile" [formGroup]="suche" (ngSubmit)="vertragAufrufen()">
-  <input formControlName="vertragsnummer" placeholder="Vertragsnummer, z. B. KF-3F2A9C1E" />
-  <button type="submit">Anzeigen</button>
-</form>
+<ol class="ablauf">
+  <li>
+    <h3>Tarif berechnen</h3>
+    <p>Fahrzeug, Fahrer und Schutz angeben. Der Preis steht sofort fest.</p>
+  </li>
+  <li>
+    <h3>Daten eingeben</h3>
+    <p>Name, Geburtsdatum, Kennzeichen und IBAN für die Lastschrift.</p>
+  </li>
+  <li>
+    <h3>eVB-Nummer erhalten</h3>
+    <p>Damit melden Sie Ihr Auto bei der Zulassungsstelle an.</p>
+  </li>
+</ol>
+
+<section>
+  <h2>Vertrag aufrufen</h2>
+  <form class="zeile" [formGroup]="suche" (ngSubmit)="vertragAufrufen()">
+    <input
+      formControlName="vertragsnummer"
+      placeholder="Vertragsnummer, z. B. KF-3F2A9C1E"
+      aria-label="Vertragsnummer"
+    />
+    <button type="submit">Vertrag anzeigen</button>
+  </form>
+</section>

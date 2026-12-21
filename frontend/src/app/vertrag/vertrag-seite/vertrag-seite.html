@@ -2,40 +2,58 @@
 @if (stand.art === 'ok') {
 @let v = stand.vertrag;
 
-<h1>Ihr Kfz-Vertrag ist abgeschlossen</h1>
-<p>Vertragsnummer <strong>{{ v.vertragsnummer }}</strong></p>
+<div class="vertrag">
+  <section class="bestaetigung">
+    <h1>Ihr Kfz-Vertrag ist abgeschlossen</h1>
+    <p class="lead">
+      Vertragsnummer <strong>{{ v.vertragsnummer }}</strong>. Mit dieser Nummer rufen Sie den
+      Vertrag später wieder auf.
+    </p>
 
-<div class="evb">
-  <p>Ihre eVB-Nummer für die Zulassungsstelle</p>
-  <p class="preis">{{ v.evbNummer }}</p>
+    <div class="evb">
+      <p>Ihre eVB-Nummer für die Zulassungsstelle</p>
+      <p class="evb-nummer">{{ v.evbNummer }}</p>
+      <p class="evb-hinweis">Geben Sie diese Nummer bei der Anmeldung Ihres Fahrzeugs an.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ihr Vertrag</h2>
+    @if (v.kennzeichen) {
+    <p class="schild schild-gross">{{ v.kennzeichen }}</p>
+    }
+
+    <dl class="liste">
+      <dt>Versicherungsnehmer</dt>
+      <dd>{{ v.vorname }} {{ v.nachname }}</dd>
+      <dt>Fahrzeug</dt>
+      <dd>{{ textFuer(fahrzeugklassen, v.fahrzeugklasse) }}</dd>
+      <dt>Kennzeichen</dt>
+      <dd>{{ v.kennzeichen ?? 'Neuzulassung' }}</dd>
+      <dt>Schutz</dt>
+      <dd>{{ textFuer(deckungen, v.deckung) }}</dd>
+      <dt>Versicherungsbeginn</dt>
+      <dd>{{ v.beginn | date: 'dd.MM.yyyy' }}</dd>
+      <dt>Jahresbeitrag</dt>
+      <dd>{{ v.jahresbeitrag | currency: 'EUR' }}</dd>
+      <dt>Zahlweise</dt>
+      <dd>
+        {{ textFuer(zahlweisen, v.zahlweise) }}@if (v.zahlweise === 'MONATLICH') {, {{ v.rate | currency: 'EUR' }} im Monat}
+      </dd>
+      <dt>Status</dt>
+      <dd>{{ v.status }}</dd>
+    </dl>
+
+    <div class="aktionen">
+      <a routerLink="/">Zur Startseite</a>
+    </div>
+  </section>
 </div>
-
-<dl class="liste">
-  <dt>Versicherungsnehmer</dt>
-  <dd>{{ v.vorname }} {{ v.nachname }}</dd>
-  <dt>Fahrzeug</dt>
-  <dd>{{ textFuer(fahrzeugklassen, v.fahrzeugklasse) }}</dd>
-  <dt>Kennzeichen</dt>
-  <dd>{{ v.kennzeichen ?? 'Neuzulassung' }}</dd>
-  <dt>Schutz</dt>
-  <dd>{{ textFuer(deckungen, v.deckung) }}</dd>
-  <dt>Versicherungsbeginn</dt>
-  <dd>{{ v.beginn | date: 'dd.MM.yyyy' }}</dd>
-  <dt>Jahresbeitrag</dt>
-  <dd>{{ v.jahresbeitrag | currency: 'EUR' }}</dd>
-  <dt>Zahlweise</dt>
-  <dd>
-    {{ textFuer(zahlweisen, v.zahlweise) }}@if (v.zahlweise === 'MONATLICH') {, {{ v.rate | currency: 'EUR' }} im Monat}
-  </dd>
-  <dt>Status</dt>
-  <dd>{{ v.status }}</dd>
-</dl>
 } @else if (stand.art === 'fehler') {
-<p class="fehler">{{ stand.meldung }}</p>
-} @else {
-<p>Vertrag wird geladen …</p>
-}
-
+<p class="fehler vertrag-fehler">{{ stand.meldung }}</p>
 <div class="aktionen">
   <a routerLink="/">Zur Startseite</a>
 </div>
+} @else {
+<p>Vertrag wird geladen …</p>
+}

@@ -54,7 +54,9 @@
 
     <label>
       Kennzeichen (leer lassen bei Neuzulassung)
-      <input formControlName="kennzeichen" placeholder="z. B. K-AB 123" />
+      <span class="schild schild-feld">
+        <input formControlName="kennzeichen" placeholder="K-AB 123" autocomplete="off" />
+      </span>
     </label>
     @if (fehlerText('kennzeichen'); as text) {
     <p class="fehler">{{ text }}</p>

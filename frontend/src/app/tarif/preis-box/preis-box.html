@@ -1,18 +1,18 @@
-<aside class="preis-box">
+<aside class="preis-box" aria-live="polite">
   <h3>Ihr Beitrag</h3>
 
   @let preis = formular.preis();
   @if (preis.art === 'ok') {
   @if (monatlich()) {
   <p class="preis">{{ preis.ergebnis.rate | currency: 'EUR' }}</p>
-  <p>im Monat, {{ preis.ergebnis.jahresbeitrag | currency: 'EUR' }} im Jahr</p>
+  <p class="preis-zusatz">im Monat, {{ preis.ergebnis.jahresbeitrag | currency: 'EUR' }} im Jahr</p>
   } @else {
   <p class="preis">{{ preis.ergebnis.jahresbeitrag | currency: 'EUR' }}</p>
-  <p>im Jahr</p>
+  <p class="preis-zusatz">im Jahr</p>
   }
   } @else if (preis.art === 'fehler') {
   <p class="fehler">{{ preis.meldung }}</p>
   } @else {
-  <p>Ihr Preis erscheint, sobald alle Angaben vollständig sind.</p>
+  <p class="preis-zusatz">Ihr Preis erscheint, sobald alle Angaben vollständig sind.</p>
   }
 </aside>

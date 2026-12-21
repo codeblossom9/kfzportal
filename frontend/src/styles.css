@@ -1,175 +1,723 @@
+/* Schriften liegen in node_modules (npm-Pakete @fontsource), kein Abruf bei Google */
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow-semi-condensed/600.css';
+@import '@fontsource/barlow-condensed/600.css';
+
+:root {
+  --tinte: #16263d;
+  --text: #2c3a4c;
+  --grau: #5b6879;
+  --linie: #d3dbe4;
+  --flaeche: #f1f4f7;
+  --weiss: #ffffff;
+  --blau: #1d5fae;
+  --blau-hell: #e8f0fa;
+  --eu-blau: #003399;
+  --fehler: #b42318;
+  --erfolg: #1b7a4a;
+
+  --schrift: 'Barlow', system-ui, sans-serif;
+  --schrift-titel: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  --schrift-schild: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  color: #1d2733;
-  background: #f6f8fa;
+  font-family: var(--schrift);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--flaeche);
 }
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  font-family: var(--schrift-titel);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--tinte);
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--blau);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blau);
+  outline-offset: 2px;
+}
+
+/* Kopf- und Fußzeile */
 
 header {
   display: flex;
   align-items: center;
   gap: 32px;
-  padding: 16px 32px;
-  background: #1d3352;
+  padding: 14px max(24px, calc((100% - 1040px) / 2));
+  background: var(--weiss);
+  border-bottom: 1px solid var(--linie);
 }
 
-header a {
-  color: #fff;
+header nav a {
+  color: var(--tinte);
+  font-weight: 500;
   text-decoration: none;
 }
 
-.logo {
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-nav {
-  display: flex;
-  gap: 24px;
-}
-
-nav a.aktiv {
-  border-bottom: 2px solid #fff;
+header nav a.aktiv,
+header nav a:hover {
+  color: var(--blau);
+  text-decoration: underline;
 }
 
 main {
-  max-width: 960px;
-  margin: 32px auto;
-  padding: 0 16px;
+  max-width: 1088px;
+  margin: 40px auto 72px;
+  padding: 0 24px;
 }
 
-.preis {
-  font-size: 2rem;
-  font-weight: 700;
-}
-
-.fehler {
-  color: #b00020;
-}
-
-a.button {
-  display: inline-block;
-  padding: 10px 20px;
-  border-radius: 8px;
-  background: #3f80c2;
-  color: #fff;
-  text-decoration: none;
-}
-
-.aktionen {
+footer {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 20px max(24px, calc((100% - 1040px) / 2));
+  border-top: 1px solid var(--linie);
+  font-size: 0.9rem;
+  color: var(--grau);
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Das Kennzeichen: Logo, Eingabefeld und Anzeige nach dem Abschluss */
+
+.schild {
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
-  margin-top: 24px;
-}
-
-.schritte {
-  display: flex;
-  gap: 24px;
-  padding: 0;
-  list-style: none;
-}
-
-.schritte a {
-  color: #6e7a89;
+  padding: 0.14em 0.4em 0.08em 1.25em;
+  border: 2px solid #1b1b1b;
+  border-radius: 0.2em;
+  background: var(--weiss);
+  color: #1b1b1b;
+  font-family: var(--schrift-schild);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.05em;
   text-decoration: none;
 }
 
-.schritte a.aktiv {
-  color: #1d3352;
-  font-weight: 700;
+/* Blauer EU-Streifen mit Sternenkreis und D */
+.schild::before {
+  content: 'D';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 1.6em;
+  padding-bottom: 0.25em;
+  background: var(--eu-blau) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 16 16'%3E%3Cg fill='%23ffcc00'%3E%3Ccircle cx='0.00' cy='-6.00' r='1.05'/%3E%3Ccircle cx='3.00' cy='-5.20' r='1.05'/%3E%3Ccircle cx='5.20' cy='-3.00' r='1.05'/%3E%3Ccircle cx='6.00' cy='-0.00' r='1.05'/%3E%3Ccircle cx='5.20' cy='3.00' r='1.05'/%3E%3Ccircle cx='3.00' cy='5.20' r='1.05'/%3E%3Ccircle cx='0.00' cy='6.00' r='1.05'/%3E%3Ccircle cx='-3.00' cy='5.20' r='1.05'/%3E%3Ccircle cx='-5.20' cy='3.00' r='1.05'/%3E%3Ccircle cx='-6.00' cy='0.00' r='1.05'/%3E%3Ccircle cx='-5.20' cy='-3.00' r='1.05'/%3E%3Ccircle cx='-3.00' cy='-5.20' r='1.05'/%3E%3C/g%3E%3C/svg%3E") no-repeat center 0.2em / 1em;
+  color: var(--weiss);
+  font-family: var(--schrift);
+  font-size: 0.55em;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
-.rechner {
-  display: grid;
-  grid-template-columns: 1fr 260px;
-  gap: 32px;
-  align-items: start;
+.logo {
+  font-size: 1.35rem;
+  text-transform: uppercase;
 }
+
+.schild-gross {
+  margin: 0 0 24px;
+  font-size: clamp(2.2rem, 6vw, 3rem);
+}
+
+.schild-feld {
+  display: flex;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 6px;
+  font-size: 1.6rem;
+}
+
+.schild-feld input {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0.06em 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.schild-feld input::placeholder {
+  color: #a3adb9;
+}
+
+.schild-feld:focus-within {
+  outline: 3px solid var(--blau);
+  outline-offset: 2px;
+}
+
+.schild-feld:has(.ng-invalid.ng-touched) {
+  border-color: var(--fehler);
+}
+
+/* Formulare */
 
 form label,
 fieldset {
   display: block;
-  margin-bottom: 16px;
+  margin: 0 0 20px;
+}
+
+form label {
+  font-weight: 600;
+  color: var(--tinte);
 }
 
 fieldset {
-  border: 1px solid #dde8f2;
-  border-radius: 8px;
-  padding: 12px 16px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
 }
 
-label.option {
-  margin-bottom: 8px;
+legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-family: var(--schrift-titel);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--tinte);
 }
 
-input:not([type='radio']):not([type='checkbox']),
-select {
-  box-sizing: border-box;
+fieldset:has(> label.option) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+:where(input:not([type='radio'], [type='checkbox']), select) {
   display: block;
   width: 100%;
   max-width: 360px;
-  margin-top: 4px;
-  padding: 8px;
-  border: 1px solid #b5c4d4;
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1.5px solid #b7c3d0;
   border-radius: 6px;
+  background: var(--weiss);
+  color: var(--tinte);
   font: inherit;
+  font-weight: 400;
 }
 
-button {
-  padding: 10px 20px;
-  border: none;
+:where(input:not([type='radio'], [type='checkbox']), select):hover {
+  border-color: #8d9cad;
+}
+
+.ng-invalid.ng-touched:not(form, fieldset, div) {
+  border-color: var(--fehler);
+}
+
+label.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1.5px solid var(--linie);
   border-radius: 8px;
-  background: #3f80c2;
-  color: #fff;
-  font: inherit;
+  background: var(--weiss);
+  font-weight: 500;
   cursor: pointer;
 }
 
-.preis-box {
-  position: sticky;
-  top: 16px;
-  padding: 16px 20px;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 10%);
+label.option:hover {
+  border-color: #8d9cad;
 }
 
-.preis-box h3 {
-  margin-top: 0;
+label.option:has(input:checked) {
+  border-color: var(--blau);
+  background: var(--blau-hell);
 }
 
-.liste {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 8px 24px;
-}
-
-.liste dt {
-  color: #6e7a89;
-}
-
-.liste dd {
+input[type='radio'],
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
   margin: 0;
+  flex: none;
+  accent-color: var(--blau);
 }
 
-.evb {
-  padding: 12px 20px;
-  border-left: 4px solid #3f80c2;
-  background: #fff;
+.fehler {
+  margin: -12px 0 20px;
+  color: var(--fehler);
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
-.zeile {
-  display: flex;
-  gap: 12px;
+/* Meldung oben auf einer Seite, nicht unter einem Feld */
+h2 + .fehler,
+h1 + .fehler,
+.vertrag-fehler {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--fehler);
+  background: #fdf0ee;
+}
+
+/* Buttons */
+
+button,
+a.button {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 1.5px solid var(--blau);
+  border-radius: 6px;
+  background: var(--blau);
+  color: var(--weiss);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-.zeile input {
-  margin-top: 0;
+button:hover,
+a.button:hover {
+  background: #174d8e;
+  border-color: #174d8e;
 }
 
 button:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+
+.aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.aktionen a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1.5px solid #b7c3d0;
+  border-radius: 6px;
+  background: var(--weiss);
+  color: var(--tinte);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.aktionen a:not(.button):hover {
+  border-color: var(--tinte);
+}
+
+/* Startseite */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 56px;
+}
+
+.lead {
+  max-width: 34em;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.beispiel {
+  padding: 24px 28px;
+  border-radius: 10px;
+  background: var(--tinte);
+  color: #d5deea;
+}
+
+.beispiel h2 {
+  margin-bottom: 4px;
+  font-size: 1.2rem;
+  color: var(--weiss);
+}
+
+.beispiel .preis {
+  color: var(--weiss);
+}
+
+.beispiel .fehler {
+  margin: 0;
+  color: #ffb4a8;
+}
+
+.beispiel .klein {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #a9b7c9;
+}
+
+.ablauf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0 0 56px;
+  padding: 32px 0 0;
+  border-top: 1px solid var(--linie);
+  list-style: none;
+  counter-reset: ablauf;
+}
+
+.ablauf li {
+  counter-increment: ablauf;
+}
+
+.ablauf li::before {
+  content: counter(ablauf);
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--blau-hell);
+  color: var(--blau);
+  font-family: var(--schrift-titel);
+  font-weight: 600;
+}
+
+.ablauf h3 {
+  margin-bottom: 4px;
+}
+
+.ablauf p {
+  margin: 0;
+  color: var(--grau);
+}
+
+.zeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.zeile input {
+  flex: 1 1 240px;
+  margin-top: 0;
+}
+
+/* Tarifrechner */
+
+.schritte {
+  display: flex;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.schritte li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.schritte li:last-child {
+  flex: none;
+}
+
+.schritte li:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  margin: 0 12px;
+  background: var(--linie);
+}
+
+.schritte a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--grau);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.schritte .nr {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #b7c3d0;
+  border-radius: 50%;
+  background: var(--weiss);
+  font-family: var(--schrift-titel);
+  font-weight: 600;
+}
+
+.schritte a.aktiv {
+  color: var(--tinte);
+  font-weight: 600;
+}
+
+.schritte a.aktiv .nr {
+  border-color: var(--blau);
+  background: var(--blau);
+  color: var(--weiss);
+}
+
+/* Schritte vor dem aktiven gelten als erledigt */
+.schritte li:has(~ li a.aktiv) a {
+  color: var(--tinte);
+}
+
+.schritte li:has(~ li a.aktiv) .nr {
+  border-color: var(--blau);
+  color: var(--blau);
+}
+
+.schritte li:has(~ li a.aktiv)::after {
+  background: var(--blau);
+}
+
+.rechner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 48px;
+  align-items: start;
+}
+
+.preis-box {
+  position: sticky;
+  top: 24px;
+  padding: 24px;
+  border-radius: 10px;
+  background: var(--tinte);
+  color: #d5deea;
+}
+
+.preis-box h3 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  font-family: var(--schrift);
+  font-weight: 500;
+  color: #a9b7c9;
+}
+
+.preis-box .preis {
+  color: var(--weiss);
+}
+
+.preis-box .fehler {
+  margin: 0;
+  color: #ffb4a8;
+}
+
+.preis {
+  margin: 0;
+  font-family: var(--schrift-titel);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinte);
+}
+
+.preis-zusatz {
+  margin: 4px 0 0;
+}
+
+/* Zusammenfassung und Vertrag: Zeilen wie auf einer Rechnung */
+
+.liste {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  max-width: 560px;
+  margin: 0 0 32px;
+}
+
+.liste dt,
+.liste dd {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.liste dt {
+  padding-right: 24px;
+  color: var(--grau);
+}
+
+.liste dd {
+  text-align: right;
+  color: var(--tinte);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vertragsseite */
+
+.vertrag {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.bestaetigung h1::before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--erfolg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") no-repeat center / 24px;
+}
+
+.evb {
+  margin: 28px 0 0;
+  padding: 20px 24px;
+  border: 1.5px solid var(--erfolg);
+  border-radius: 10px;
+  background: var(--weiss);
+}
+
+.evb p {
+  margin: 0;
+}
+
+.evb .evb-nummer {
+  margin: 6px 0;
+  font-family: var(--schrift-schild);
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--tinte);
+}
+
+.evb-hinweis {
+  font-size: 0.95rem;
+  color: var(--grau);
+}
+
+/* Schmale Bildschirme */
+
+@media (max-width: 800px) {
+  /* Felder, die per Tastatur oder Skript ins Bild rollen, nicht unter der Preisleiste verstecken */
+  html {
+    scroll-padding-bottom: 104px;
+  }
+
+  main {
+    margin-top: 28px;
+  }
+
+  .hero,
+  .vertrag {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .ablauf {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .rechner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 88px;
+  }
+
+  /* Der Preis bleibt am unteren Rand sichtbar */
+  .preis-box {
+    position: fixed;
+    z-index: 10;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0 16px;
+    padding: 12px 20px;
+    border-radius: 0;
+  }
+
+  .preis-box h3 {
+    margin: 0;
+  }
+
+  .preis-box .preis {
+    grid-row: span 2;
+    grid-column: 2;
+    font-size: 1.9rem;
+  }
+
+  .preis-box .preis-zusatz,
+  .preis-box .fehler {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .schritte a:not(.aktiv) .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .schritte li:not(:last-child)::after {
+    margin: 0 8px;
+  }
 }
